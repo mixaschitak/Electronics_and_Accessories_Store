@@ -6,6 +6,7 @@ namespace Electronics_and_Accessories_Store.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+     [Tags("3. Справочники")]
     public class ConditionsController : ControllerBase
     {
         private readonly AppDbContext _db;

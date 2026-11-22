@@ -9,39 +9,36 @@ namespace Electronics_and_Accessories_Store.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class PhonesControllers : ControllerBase
+     [Tags("2. Товары (Телефоны)")]
+    public class PhonesController : ControllerBase
     {
         private readonly AppDbContext _db;
-
-        public PhonesControllers(AppDbContext db)
-        {
-            _db = db;
-        }
+        public PhonesController(AppDbContext db) => _db = db;
 
         [HttpGet]
-        public async Task<IActionResult> GetAll(string? search, int? colorId, int? storageId)
+        public async Task<IActionResult> GetAll(string? search, int? colorId, int? storageId, int? manufacturerId)
         {
             var query = _db.Products
                 .Include(p => p.Color)
                 .Include(p => p.Storage)
                 .Include(p => p.Condition)
                 .Include(p => p.Material)
+                .Include(p => p.Ram)
+                .Include(p => p.Processor)
+                .Include(p => p.ScreenType)
+                .Include(p => p.Manufacturer)
                 .AsQueryable();
 
-            if (colorId != null)
-                query = query.Where(p => p.ColorId == colorId);
-                
-            if (storageId != null)
-                query = query.Where(p => p.StorageId == storageId);
+            if (colorId != null) query = query.Where(p => p.ColorId == colorId);
+            if (storageId != null) query = query.Where(p => p.StorageId == storageId);
+            if (manufacturerId != null) query = query.Where(p => p.ManufacturerId == manufacturerId);
 
             var products = await query.ToListAsync();
 
             if (!string.IsNullOrWhiteSpace(search))
             {
                 var text = search.Trim();
-                products = products
-                    .Where(p => p.Name.Contains(text, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
+                products = products.Where(p => p.Name.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
             }
 
             return Ok(products);
@@ -55,13 +52,14 @@ namespace Electronics_and_Accessories_Store.Controllers
                 .Include(p => p.Storage)
                 .Include(p => p.Condition)
                 .Include(p => p.Material)
+                .Include(p => p.Ram)
+                .Include(p => p.Processor)
+                .Include(p => p.ScreenType)
                 .Include(p => p.ReleaseDate)
                 .Include(p => p.Manufacturer)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
-            if (product == null)
-                return NotFound();
-
+            if (product == null) return NotFound();
             return Ok(product);
         }
 
@@ -78,6 +76,9 @@ namespace Electronics_and_Accessories_Store.Controllers
                 StorageId = dto.StorageId,
                 ConditionId = dto.ConditionId,
                 MaterialId = dto.MaterialId,
+                RamId = dto.RamId,
+                ProcessorId = dto.ProcessorId,
+                ScreenTypeId = dto.ScreenTypeId,
                 ImageUrl = dto.ImageUrl ?? "",
                 ReleaseDateId = dto.ReleaseDateId,
                 ManufacturerId = dto.ManufacturerId
@@ -94,9 +95,7 @@ namespace Electronics_and_Accessories_Store.Controllers
         public async Task<IActionResult> Update(int id, SavePhoneDto dto)
         {
             var product = await _db.Products.FindAsync(id);
-
-            if (product == null)
-                return NotFound();
+            if (product == null) return NotFound();
 
             product.Name = dto.Name;
             product.Price = dto.Price;
@@ -105,12 +104,14 @@ namespace Electronics_and_Accessories_Store.Controllers
             product.StorageId = dto.StorageId;
             product.ConditionId = dto.ConditionId;
             product.MaterialId = dto.MaterialId;
+            product.RamId = dto.RamId;
+            product.ProcessorId = dto.ProcessorId;
+            product.ScreenTypeId = dto.ScreenTypeId;
             product.ImageUrl = dto.ImageUrl ?? product.ImageUrl;
             product.ReleaseDateId = dto.ReleaseDateId;
             product.ManufacturerId = dto.ManufacturerId;
 
             await _db.SaveChangesAsync();
-
             return Ok(product);
         }
 
@@ -119,13 +120,10 @@ namespace Electronics_and_Accessories_Store.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             var product = await _db.Products.FindAsync(id);
-
-            if (product == null)
-                return NotFound();
+            if (product == null) return NotFound();
 
             _db.Products.Remove(product);
             await _db.SaveChangesAsync();
-
             return NoContent();
         }
     }

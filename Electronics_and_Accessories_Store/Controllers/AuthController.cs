@@ -12,6 +12,7 @@ namespace Electronics_and_Accessories_Store.Controllers
 {
     [ApiController]
     [Route("api/auth")]
+    [Tags("1. Авторизация")]
     public class AuthController : ControllerBase
     {
         private readonly AppDbContext _db;

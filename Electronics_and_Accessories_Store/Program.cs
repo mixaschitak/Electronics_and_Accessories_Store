@@ -78,8 +78,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.MapGet("/api/hello", () => "Hello world");
-
 app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
