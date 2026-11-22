@@ -19,14 +19,20 @@ namespace Electronics_and_Accessories_Store.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll(string? search, int? colorId)
+        public async Task<IActionResult> GetAll(string? search, int? colorId, int? storageId)
         {
             var query = _db.Products
                 .Include(p => p.Color)
+                .Include(p => p.Storage)
+                .Include(p => p.Condition)
+                .Include(p => p.Material)
                 .AsQueryable();
 
             if (colorId != null)
                 query = query.Where(p => p.ColorId == colorId);
+                
+            if (storageId != null)
+                query = query.Where(p => p.StorageId == storageId);
 
             var products = await query.ToListAsync();
 
@@ -46,6 +52,9 @@ namespace Electronics_and_Accessories_Store.Controllers
         {
             var product = await _db.Products
                 .Include(p => p.Color)
+                .Include(p => p.Storage)
+                .Include(p => p.Condition)
+                .Include(p => p.Material)
                 .Include(p => p.ReleaseDate)
                 .Include(p => p.Manufacturer)
                 .FirstOrDefaultAsync(p => p.Id == id);
@@ -64,8 +73,12 @@ namespace Electronics_and_Accessories_Store.Controllers
             {
                 Name = dto.Name,
                 Price = dto.Price,
+                Stock = dto.Stock,
                 ColorId = dto.ColorId,
-                ImageUrl = dto.ImageUrl,
+                StorageId = dto.StorageId,
+                ConditionId = dto.ConditionId,
+                MaterialId = dto.MaterialId,
+                ImageUrl = dto.ImageUrl ?? "",
                 ReleaseDateId = dto.ReleaseDateId,
                 ManufacturerId = dto.ManufacturerId
             };
@@ -87,7 +100,12 @@ namespace Electronics_and_Accessories_Store.Controllers
 
             product.Name = dto.Name;
             product.Price = dto.Price;
+            product.Stock = dto.Stock;
             product.ColorId = dto.ColorId;
+            product.StorageId = dto.StorageId;
+            product.ConditionId = dto.ConditionId;
+            product.MaterialId = dto.MaterialId;
+            product.ImageUrl = dto.ImageUrl ?? product.ImageUrl;
             product.ReleaseDateId = dto.ReleaseDateId;
             product.ManufacturerId = dto.ManufacturerId;
 
