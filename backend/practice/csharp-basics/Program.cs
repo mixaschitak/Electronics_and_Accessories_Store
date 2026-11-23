@@ -345,3 +345,71 @@
 // {
 //     Console.WriteLine($"{i + 1}. {pizzas[i]}");
 // }
+// Задание 30
+// int[] prices = { 450, 590, 590, 620 };
+// int sumLoop = 0;
+// foreach (int price in prices)
+// {
+//     sumLoop += price;
+// }
+// int sumLinq = prices.Sum();
+// Console.WriteLine($"Сумма циклом: {sumLoop}");
+// Console.WriteLine($"Сумма через Sum(): {sumLinq}");
+
+// Задание 31
+// string[] pizzaNames = { "Маргарита", "Пепперони", "Четыре сыра", "Гавайская" };
+// int[] pizzaPrices = { 450, 590, 620, 550 };
+// int maxPrice = pizzaPrices.Max();
+// int maxIndex = Array.IndexOf(pizzaPrices, maxPrice);
+// Console.WriteLine($"Самая дорогая: {pizzaNames[maxIndex]} ({maxPrice} ₽)");
+
+// Задание 32
+// int[] prices2 = { 450, 590, 620, 380, 710, 550 };
+// var cheapPrices = prices2.Where(p => p < 600).OrderBy(p => p);
+// Console.WriteLine(string.Join(", ", cheapPrices));
+
+// Задание 33
+// string[] names = { "Маргарита", "Пепперони", "Четыре сыра", "Гавайская", "Дьябло", "Сырная" };
+// var shortNames = names.Where(n => n.Length <= 6);
+// Console.WriteLine(string.Join(", ", shortNames));
+// Console.WriteLine($"Всего: {shortNames.Count()}");
+
+// Задание 34
+// Customer customer1 = new Customer { Name = "Анна", Phone = "+79001112233", BonusPoints = 120 };
+// Customer customer2 = new Customer { Name = "Борис", Phone = "+79004445566", BonusPoints = 0 };
+// Console.WriteLine(customer1.GetInfo());
+// Console.WriteLine(customer2.GetInfo());
+// 
+// class Customer
+// {
+//     public string Name { get; set; }
+//     public string Phone { get; set; }
+//     public int BonusPoints { get; set; }
+// 
+//     public string GetInfo()
+//     {
+//         return $"{Name} ({Phone}), бонусов: {BonusPoints}";
+//     }
+// }
+
+// Задание 35
+// Order order1 = new Order { Id = 1, PizzaName = "Маргарита", Count = 2, PricePerItem = 450 };
+// Console.WriteLine(order1.GetInfo());
+// 
+// class Order
+// {
+//     public int Id { get; set; }
+//     public string PizzaName { get; set; }
+//     public int Count { get; set; }
+//     public int PricePerItem { get; set; }
+// 
+//     public int GetTotal()
+//     {
+//         return Count * PricePerItem;
+//     }
+// 
+//     public string GetInfo()
+//     {
+//         return $"Заказ #{Id}: {PizzaName} × {Count} = {GetTotal()} ₽";
+//     }
+// }
