@@ -1,6 +1,5 @@
 import './footer.css'
 
-// Подвал сайта: контакты и пометка, что это учебный проект.
 export function Footer() {
   return (
     <footer className="app-footer">
