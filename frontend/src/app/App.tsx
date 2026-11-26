@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
-import { MenuPage } from '@/pages/menu-page'
+import { MenuPage } from '@/pages/menu-page/ui'
 import { Layout } from '@/app/layout'
 
 import './App.css'
