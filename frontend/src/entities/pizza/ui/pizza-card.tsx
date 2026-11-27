@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { formatPrice } from '@/shared/lib'
 
@@ -6,7 +6,12 @@ import type { Pizza } from '@/entities/pizza'
 
 import './pizza-card.css'
 
-export function PizzaCard({ pizza }: { pizza: Pizza }) {
+interface PizzaCardProps {
+    pizza: Pizza
+    actions?: ReactNode
+}
+
+export function PizzaCard({ pizza, actions }: PizzaCardProps) {
     const [failedUrl, setFailedUrl] = useState<string | null>(null)
 
     const imageUrl = typeof pizza.imageUrl === 'string' ? pizza.imageUrl.trim() : ''
@@ -29,8 +34,6 @@ export function PizzaCard({ pizza }: { pizza: Pizza }) {
                     className="pizza-card__image"
                     src={imageUrl}
                     alt={pizza.name}
-                    // Картинка не загрузилась (битая ссылка, 404) — показываем заглушку,
-                    // а не стандартную «сломанную» иконку браузера
                     onError={() => setFailedUrl(imageUrl)}
                 />
             )}
@@ -44,6 +47,8 @@ export function PizzaCard({ pizza }: { pizza: Pizza }) {
                 {!pizza.isAvailable && (
                     <p className="pizza-card__unavailable">Нет в наличии</p>
                 )}
+                {/* Кнопки-действия приходят снаружи через слот */}
+                {actions && <div className="pizza-card__actions">{actions}</div>}
             </div>
         </article>
     )

@@ -5,6 +5,7 @@ import { Header } from '@/widgets/header'
 
 import './layout.css'
 
+
 export function Layout() {
   return (
     <div className="layout">

@@ -1,9 +1,10 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
-import { MenuPage } from '@/pages/menu-page/ui'
+import { MenuPage } from '@/pages/menu-page'
 import { Layout } from '@/app/layout'
 
 import './App.css'
+
 
 const router = createBrowserRouter([
   {

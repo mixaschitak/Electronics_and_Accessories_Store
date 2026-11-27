@@ -9,7 +9,7 @@ export function Header() {
     const navLinks = (
         <>
             <NavLink to="/" onClick={() => setMenuOpen(false)}>
-                Меню
+                Каталог
             </NavLink>
         </>
     )
@@ -18,7 +18,7 @@ export function Header() {
         <header className="app-header">
             <div className="app-header__inner">
                 <Link to="/" className="app-header__logo">
-                    Магазин электронники
+                    FilmSpot
                 </Link>
 
                 {/* Десктопная навигация (на мобильном скрыта медиазапросом) */}
@@ -32,7 +32,7 @@ export function Header() {
                     aria-expanded={menuOpen}
                     onClick={() => setMenuOpen((open) => !open)}
                 >
-                    {menuOpen ? '✕' : '≡'}
+                    {menuOpen ? '✕' : '☰'}
                 </button>
             </div>
 

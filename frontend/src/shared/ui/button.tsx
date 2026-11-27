@@ -4,9 +4,9 @@ import './button.css'
 type ButtonVariant = 'primary' | 'danger' | 'ghost'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant
+    variant?: ButtonVariant
 }
 
 export function Button({ variant = 'primary', className = '', ...props }: ButtonProps) {
-  return <button className={`btn btn--${variant} ${className}`} {...props} />
+    return <button className={`btn btn--${variant} ${className}`} {...props} />
 }

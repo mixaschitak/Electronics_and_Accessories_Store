@@ -7,7 +7,6 @@ import { CartItemQuantity } from "@/features/cart-item-quantity"
 import { formatPrice, getErrorMessage } from "@/shared/lib"
 import { Button } from "@/shared/ui"
 
-
 import './cart-panel.css'
 
 
@@ -97,7 +96,6 @@ export function CartPanel() {
                         <span>Итого:</span>
                         <span className="cart-panel__total-price">{formatPrice(cart.totalPrice)}</span>
                     </div>
-
                 </>
             )}
         </aside>
