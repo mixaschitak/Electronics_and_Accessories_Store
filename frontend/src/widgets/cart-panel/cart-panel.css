@@ -1,0 +1,127 @@
+/* Панель корзины: белая карточка в стиле карточек пицц.
+   Сама «прилипающая» позиция (sticky) задаётся на странице —
+   виджет не должен знать, где его разместили. */
+.cart-panel {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.cart-paneltitle {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.cart-panelerror {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--color-danger);
+}
+
+.cart-panelerror-block {
+  text-align: center;
+}
+
+.cart-panelempty {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 16px 0;
+}
+
+.cart-panelitems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-panelitem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0e2d0; /* тонкий разделитель между позициями */
+}
+
+.cart-panelitem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.cart-panelthumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0; /* картинка не сжимается, если название длинное */
+}
+
+/* Заглушка 🍕 вместо мини-картинки — как в карточке пиццы */
+.cart-panelthumb--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: linear-gradient(135deg, #f9e4c8, #f6cfa5);
+}
+
+.cart-panelinfo {
+  flex-grow: 1;
+  min-width: 0; /* позволяет длинному названию переноситься, не раздувая панель */
+}
+
+.cart-panelname {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cart-panelprice {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.cart-panelremove {
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.cart-panelremove:hover:not(:disabled) {
+  color: var(--color-danger);
+  background-color: #fbeae7;
+}
+
+.cart-panelremove:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cart-paneltotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cart-paneltotal-price {
+  color: var(--color-accent);
+  font-size: 18px;
+}
+
+/* Кнопка «Заказать» — во всю ширину панели */
+.cart-panelcheckout {
+  width: 100%;
+}
