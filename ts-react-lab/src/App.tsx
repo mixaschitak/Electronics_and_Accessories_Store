@@ -1,43 +1,99 @@
-import { useState } from 'react'
+import { useState } from 'react';
 
-const gear = [
-  { id: 'map', title: 'Карта' },
-  { id: 'water', title: 'Фляга' },
-  { id: 'lamp', title: 'Фонарь' },
+type EventItem = { id: string; title: string }
+
+// 1. Добавляем типизированные props selected и onToggle
+type CardProps = { 
+  item: EventItem; 
+  selected: boolean; 
+  onToggle: (id: string) => void; 
+}
+
+const events: EventItem[] = [
+  { id: 'bike', title: 'Ночной велозаезд' },
+  { id: 'photo', title: 'Фотоохота' },
+  { id: 'sound', title: 'Тихий концерт' },
 ]
 
+function EventCard({ item, selected, onToggle }: CardProps) {
+  return (
+    <li>
+      {item.title}{' '}
+      <button 
+        type="button" 
+        onClick={() => onToggle(item.id)}
+      >
+        {/* Подпись кнопки зависит от selected */}
+        {selected ? 'Убрать' : 'В программу'}
+      </button>
+    </li>
+  )
+}
+
 export default function App() {
-  const [packedIds, setPackedIds] = useState<string[]>([])
+  // 2. Храним поисковый запрос и массив выбранных ID
+  const [query, setQuery] = useState('');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-  const toggleItem = (id: string) => {
-    setPackedIds((prev) =>
-      prev.includes(id) ? prev.filter((itemId) => itemId !== id) : [...prev, id]
-    )
-  }
+  // Функция переключения (добавить/удалить)
+  const toggleEvent = (id: string) => {
+    setSelectedIds((prevIds) => 
+      prevIds.includes(id)
+        ? prevIds.filter((itemId) => itemId !== id)
+        : [...prevIds, id]
+    );
+  };
 
-  const packedItems = gear.filter((item) => packedIds.includes(item.id))
+  // 2. Отфильтрованный каталог (по поиску)
+  const filteredCatalog = events.filter(event => 
+    event.title.toLowerCase().includes(query.toLowerCase())
+  );
+
+  // 2. Личная программа (по выбранным ID)
+  const myProgram = events.filter(event => 
+    selectedIds.includes(event.id)
+  );
 
   return (
     <main>
-      <h1>Снаряжение</h1>
+      <h1>Моя фестивальная программа</h1>
+      
+      <label>
+        Поиск{' '}
+        <input 
+          value={query} 
+          onChange={(e) => setQuery(e.target.value)} 
+        />
+      </label>
+
+      {/* Каталог */}
       <ul>
-        {gear.map((item) => {
-          const isPacked = packedIds.includes(item.id)
-          return (
-            <li key={item.id}>
-              {item.title}{' '}
-              <button type="button" onClick={() => toggleItem(item.id)}>
-                {isPacked ? 'Убрать' : 'Упаковать'}
-              </button>
-            </li>
-          )
-        })}
+        {filteredCatalog.map(event => (
+          <EventCard 
+            key={event.id} 
+            item={event} 
+            selected={selectedIds.includes(event.id)}
+            onToggle={toggleEvent}
+          />
+        ))}
       </ul>
-      <h2>Рюкзак</h2>
-      {packedItems.length === 0 ? (
-        <p>Рюкзак пуст</p>
+
+      {/* 3. Блок "Моя программа" */}
+      <h2>Моя программа ({myProgram.length})</h2>
+      
+      {myProgram.length === 0 ? (
+        <p>Программа пуста</p>
       ) : (
-        <p>Предметов: {packedItems.length} ({packedItems.map(i => i.title).join(', ')})</p>
+        <ul>
+          {myProgram.map(event => (
+            <EventCard 
+              key={event.id} 
+              item={event} 
+              selected={true} // В программе всегда "Убрать"
+              onToggle={toggleEvent}
+            />
+          ))}
+        </ul>
       )}
     </main>
   )
