@@ -10,6 +10,6 @@ export interface Pizza {
   description: string
   imageUrl: string
   isAvailable: boolean
-  price?: number            
-  variants?: PizzaVariant[] 
+  price?: number
+  variants?: PizzaVariant[]
 }
