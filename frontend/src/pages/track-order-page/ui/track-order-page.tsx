@@ -5,6 +5,8 @@ import { getErrorMessage } from '@/shared/lib'
 import { useAppSelector } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 
+import './track-order-page.css'
+
 
 export function TrackOrderPage() {
     const lastOrderNumber = useAppSelector((state) => state.order.lastOrderNumber)
