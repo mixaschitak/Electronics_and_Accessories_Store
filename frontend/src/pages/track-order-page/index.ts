@@ -1,1 +1,1 @@
-export { TrackOrderPage } from './ui/track-order-page'
+export * from './ui/track-order-page'

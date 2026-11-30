@@ -101,7 +101,7 @@ export function CheckoutModal({ onOrdered, onClose }: CheckoutModalProps) {
             <fieldset className="checkout-form__group">
                 <legend className="checkout-form__legend">Способ оплаты</legend>
                 <label className="checkout-form__radio">
-                                        <input
+                    <input
                         type="radio"
                         name="paymentMethod"
                         checked={paymentMethod === 'Online'}

@@ -1,7 +1,5 @@
-import { ORDER_STATUS_STEPS, type Order } from '../model/order-types'
-import { formatDate, formatPrice } from '@/shared/lib'
-
-
+import { formatDate, formatPrice } from "@/shared/lib"
+import { ORDER_STATUS_STEPS, type Order } from "@/entities/order"
 
 import './order-card.css'
 

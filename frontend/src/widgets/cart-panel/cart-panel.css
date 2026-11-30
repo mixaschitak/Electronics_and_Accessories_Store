@@ -8,29 +8,29 @@
   padding: 20px;
 }
 
-.cart-paneltitle {
+.cart-panel__title {
   margin: 0 0 16px;
   font-size: 20px;
 }
 
-.cart-panelerror {
+.cart-panel__error {
   margin: 0 0 12px;
   font-size: 14px;
   color: var(--color-danger);
 }
 
-.cart-panelerror-block {
+.cart-panel__error-block {
   text-align: center;
 }
 
-.cart-panelempty {
+.cart-panel__empty {
   margin: 0;
   color: var(--color-text-muted);
   text-align: center;
   padding: 16px 0;
 }
 
-.cart-panelitems {
+.cart-panel__items {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -39,7 +39,7 @@
   gap: 14px;
 }
 
-.cart-panelitem {
+.cart-panel__item {
   display: flex;
   gap: 12px;
   align-items: flex-start;
@@ -47,12 +47,12 @@
   border-bottom: 1px solid #f0e2d0; /* тонкий разделитель между позициями */
 }
 
-.cart-panelitem:last-child {
+.cart-panel__item:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.cart-panelthumb {
+.cart-panel__thumb {
   width: 56px;
   height: 56px;
   border-radius: 10px;
@@ -61,7 +61,7 @@
 }
 
 /* Заглушка 🍕 вместо мини-картинки — как в карточке пиццы */
-.cart-panelthumb--placeholder {
+.cart-panel__thumb--placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,24 +69,24 @@
   background: linear-gradient(135deg, #f9e4c8, #f6cfa5);
 }
 
-.cart-panelinfo {
+.cart-panel__info {
   flex-grow: 1;
   min-width: 0; /* позволяет длинному названию переноситься, не раздувая панель */
 }
 
-.cart-panelname {
+.cart-panel__name {
   margin: 0;
   font-weight: 600;
   font-size: 15px;
 }
 
-.cart-panelprice {
+.cart-panel__price {
   margin: 2px 0 8px;
   font-size: 13px;
   color: var(--color-text-muted);
 }
 
-.cart-panelremove {
+.cart-panel__remove {
   border: none;
   background: none;
   color: var(--color-text-muted);
@@ -97,17 +97,17 @@
   border-radius: 6px;
 }
 
-.cart-panelremove:hover:not(:disabled) {
+.cart-panel__remove:hover:not(:disabled) {
   color: var(--color-danger);
   background-color: #fbeae7;
 }
 
-.cart-panelremove:disabled {
+.cart-panel__remove:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.cart-paneltotal {
+.cart-panel__total {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -116,12 +116,12 @@
   font-weight: 600;
 }
 
-.cart-paneltotal-price {
+.cart-panel__total-price {
   color: var(--color-accent);
   font-size: 18px;
 }
 
 /* Кнопка «Заказать» — во всю ширину панели */
-.cart-panelcheckout {
+.cart-panel__checkout {
   width: 100%;
 }

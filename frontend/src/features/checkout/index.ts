@@ -1,2 +1,2 @@
-export { CheckoutModal } from './ui/checkout-modal'
-export { OrderSuccessModal } from './ui/order-success-modal'
+export * from './ui/checkout-modal'
+export * from './ui/order-success-modal'

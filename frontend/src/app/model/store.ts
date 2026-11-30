@@ -3,11 +3,13 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit'
 import { baseApi } from '@/shared/api'
 
 import { orderReducer } from '@/entities/order'
+import { authReducer } from '@/entities/user'
 
 
 const rootReducer = combineReducers({
     [baseApi.reducerPath]: baseApi.reducer,
-    order: orderReducer
+    order: orderReducer,
+    auth: authReducer
 })
 
 export const store = configureStore({

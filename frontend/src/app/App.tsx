@@ -6,12 +6,13 @@ import { Layout } from '@/app/layout'
 import './App.css'
 import { TrackOrderPage } from '@/pages/track-order-page'
 
+
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: '/', element: <MenuPage /> },
-      { path: '/track', element: <TrackOrderPage /> },
+      { path: '/track', element: <TrackOrderPage/> }
     ],
   },
 ])

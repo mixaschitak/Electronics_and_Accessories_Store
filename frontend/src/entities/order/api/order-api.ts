@@ -1,5 +1,6 @@
 import { baseApi } from '@/shared/api'
-import type { CheckoutDto, Order } from '../model/order-types'
+import type { CheckoutDto, Order } from '@/entities/order'
+
 
 const orderApi = baseApi.injectEndpoints({
   endpoints: (build) => ({

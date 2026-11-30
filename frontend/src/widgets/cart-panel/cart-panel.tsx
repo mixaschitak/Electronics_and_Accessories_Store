@@ -71,7 +71,6 @@ export function CartPanel() {
             {ordered && (
                 <OrderSuccessModal order={ordered} onClose={() => setOrdered(null)} />
             )}
-
             {isLoading ? (
                 <p className="cart-panel__empty">Загружаем корзину…</p>
             ) : isError ? (
@@ -131,3 +130,4 @@ export function CartPanel() {
     )
 
 }
+
