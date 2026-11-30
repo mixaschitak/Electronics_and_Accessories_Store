@@ -5,6 +5,6 @@ export const baseApi = createApi({
     baseQuery: fetchBaseQuery({
         baseUrl: '/api'
     }),
-    tagTypes: ['Pizzas', 'Cart'],
+    tagTypes: ['Pizzas', 'Cart','Orders'],
     endpoints: () => ({})
 })

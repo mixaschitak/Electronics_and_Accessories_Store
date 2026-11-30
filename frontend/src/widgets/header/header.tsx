@@ -9,7 +9,10 @@ export function Header() {
     const navLinks = (
         <>
             <NavLink to="/" onClick={() => setMenuOpen(false)}>
-                Каталог
+                Меню
+            </NavLink>
+            <NavLink to="/track" onClick={() => setMenuOpen(false)}>
+                Отследить заказ
             </NavLink>
         </>
     )
@@ -18,7 +21,7 @@ export function Header() {
         <header className="app-header">
             <div className="app-header__inner">
                 <Link to="/" className="app-header__logo">
-                    FilmSpot
+                    🍕 Пиццерия
                 </Link>
 
                 {/* Десктопная навигация (на мобильном скрыта медиазапросом) */}
@@ -41,3 +44,27 @@ export function Header() {
         </header>
     )
 }
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+
+import { MenuPage } from '@/pages/menu-page'
+import { Layout } from '@/app/layout'
+
+import './App.css'
+import { TrackOrderPage } from '@/pages/track-order-page'
+
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <MenuPage /> },
+      { path: '/track', element: <TrackOrderPage/> }
+    ],
+  },
+])
+
+export function App() {
+  return <RouterProvider router={router} />
+}
+
+export default App
