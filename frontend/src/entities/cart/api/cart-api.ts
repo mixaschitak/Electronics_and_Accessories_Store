@@ -12,7 +12,7 @@ const cartApi = baseApi.injectEndpoints({
         }),
 
         // POST
-        addToCart: build.mutation<CartItem, { pizzaId?: number; pizzaVariantId?: number }>({
+        addToCart: build.mutation<CartItem, { pizzaVariantId: number }>({
             query: (body) => ({ url: '/cart', method: 'POST', body }),
             invalidatesTags: ['Cart']
         }),
