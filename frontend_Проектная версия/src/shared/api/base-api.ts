@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
 import { getAuthToken } from '@/shared/lib'
 
+// Единая точка входа в API. Vite проксирует /api на бэкенд (порт 5000).
 export const baseApi = createApi({
     reducerPath: 'api',
     baseQuery: fetchBaseQuery({

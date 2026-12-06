@@ -2,8 +2,7 @@ import { useState } from 'react'
 
 import { removeFromCart, type CartItem } from '@/entities/cart'
 
-import type { Order } from '@/entities/order'
-import { CheckoutModal, OrderSuccessModal } from '@/features/checkout'
+import { CheckoutModal, OrderSuccessModal, type Order } from '@/features/checkout'
 import { CartItemQuantity } from '@/features/cart-item-quantity'
 
 import { closePanel } from '@/app/model'

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
-import { useLoginMutation, setCredentials } from '@/entities/user'
+import { useLoginMutation, useRegisterMutation, setCredentials } from '@/entities/user'
 
 import { baseApi } from '@/shared/api'
 import { getErrorMessage, useAppDispatch, useAppSelector } from '@/shared/lib'
@@ -9,64 +9,119 @@ import { Button, TextInput } from '@/shared/ui'
 
 import './login-page.css'
 
+type Mode = 'login' | 'register'
+
 export function LoginPage() {
     const dispatch = useAppDispatch()
     const navigate = useNavigate()
 
     const token = useAppSelector((state) => state.auth.token)
 
-    const [loginValue, setLoginValue] = useState('')
-    const [password, setPassword] = useState('')
-    const [login, { isLoading, error }] = useLoginMutation()
+    const [mode, setMode] = useState<Mode>('login')
+    const [login, { isLoading: loginLoading, error: loginError }] = useLoginMutation()
+    const [register, { isLoading: registerLoading, error: registerError }] = useRegisterMutation()
 
+    const busy = loginLoading || registerLoading
+    const error = mode === 'login' ? loginError : registerError
+
+    // Уже вошли — на этой странице делать нечего.
     if (token) return <Navigate to="/" replace />
 
-    const handleSubmit = async (event: FormEvent) => {
+    const submit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault()
+
+        const form = new FormData(event.currentTarget)
+        const password = String(form.get('password') ?? '')
+
         try {
-            const data = await login({ login: loginValue.trim(), password }).unwrap()
+            const data =
+                mode === 'login'
+                    ? await login({
+                          login: String(form.get('login') ?? '').trim(),
+                          password,
+                      }).unwrap()
+                    : await register({
+                          name: String(form.get('name') ?? '').trim(),
+                          email: String(form.get('email') ?? '').trim(),
+                          phone: String(form.get('phone') ?? '').trim(),
+                          password,
+                      }).unwrap()
+
             dispatch(baseApi.util.resetApiState())
             dispatch(setCredentials(data.token))
             navigate('/', { replace: true })
         } catch {
+            // Текст ошибки показываем из состояния мутации ниже.
         }
     }
 
     return (
         <div className="login-page">
             <div className="login-page__card">
-                <h1 className="login-page__title">Вход</h1>
+                <Link className="login-page__back" to="/">
+                    ← Вернуться в магазин
+                </Link>
 
-                <form className="login-page__form" onSubmit={handleSubmit}>
+                <div className="login-page__logo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M13.4 2 4.5 13.4h5.7L9.9 22l9.6-11.9h-5.9L13.4 2Z" fill="currentColor" />
+                    </svg>
+                </div>
+                <h1 className="login-page__title">
+                    {mode === 'login' ? 'Вход в аккаунт' : 'Регистрация'}
+                </h1>
+
+                <form className="login-page__form" onSubmit={submit}>
+                    {mode === 'register' && (
+                        <TextInput name="name" label="Ваше имя" placeholder="Введите имя" autoComplete="name" required />
+                    )}
+
                     <TextInput
-                        label="Почта или телефон"
-                        value={loginValue}
-                        onChange={(event) => setLoginValue(event.target.value)}
-                        placeholder="Введите почту или телефон"
+                        name={mode === 'login' ? 'login' : 'email'}
+                        type={mode === 'login' ? 'text' : 'email'}
+                        label={mode === 'login' ? 'Почта или телефон' : 'Почта'}
+                        placeholder={mode === 'login' ? 'Введите почту или телефон' : 'Введите почту'}
                         autoComplete="username"
                         required
                     />
+
+                    {mode === 'register' && (
+                        <TextInput
+                            name="phone"
+                            type="tel"
+                            label="Телефон"
+                            placeholder="+7 (___) ___-__-__"
+                            autoComplete="tel"
+                            required
+                        />
+                    )}
+
                     <TextInput
-                        label="Пароль"
+                        name="password"
                         type="password"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
+                        label="Пароль"
                         placeholder="Введите пароль"
-                        autoComplete="current-password"
+                        minLength={4}
+                        autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                         required
                     />
 
                     {error && <p className="login-page__error">{getErrorMessage(error)}</p>}
 
-                    <Button type="submit" disabled={isLoading}>
-                        {isLoading ? 'Входим…' : 'Войти'}
+                    <Button type="submit" disabled={busy}>
+                        {busy ? 'Подождите…' : mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
                     </Button>
                 </form>
 
-                <p className="login-page__hint">
-                    Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
-                </p>
-                <p className="login-page__hint">Демо-доступ: demo@amarket.ru / demo1234</p>
+                <button
+                    type="button"
+                    className="login-page__switch"
+                    onClick={() => setMode(mode === 'login' ? 'register' : 'login')}
+                >
+                    {mode === 'login' ? 'Нет аккаунта? Зарегистрироваться' : 'Уже есть аккаунт? Войти'}
+                </button>
+
+                {mode === 'login' && <p className="login-page__hint">Демо-доступ: demo@amarket.ru / demo1234</p>}
             </div>
         </div>
     )

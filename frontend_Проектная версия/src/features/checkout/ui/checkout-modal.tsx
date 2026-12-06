@@ -8,7 +8,7 @@ import { useGetMeQuery } from '@/entities/user'
 import { formatPrice, formatPhone, isPhoneComplete, useAppDispatch, useAppSelector } from '@/shared/lib'
 import { Button, Modal, TextInput } from '@/shared/ui'
 
-import type { Order, PaymentMethod } from '@/entities/order'
+import type { Order, PaymentMethod } from '../model/order.types'
 
 import './checkout-modal.css'
 

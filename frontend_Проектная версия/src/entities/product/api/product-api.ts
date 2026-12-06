@@ -5,19 +5,15 @@ const productApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
         getProducts: build.query<ProductsPage, ProductFilters>({
             query: (filters) => {
-                const params: string[] = []
-
-                if (filters.search) params.push(`search=${encodeURIComponent(filters.search)}`)
-                if (filters.categoryId !== undefined) params.push(`categoryId=${filters.categoryId}`)
-                if (filters.minPrice !== undefined) params.push(`minPrice=${filters.minPrice}`)
-                if (filters.maxPrice !== undefined) params.push(`maxPrice=${filters.maxPrice}`)
-                if (filters.minRating !== undefined) params.push(`minRating=${filters.minRating}`)
-                if (filters.inStock) params.push('inStock=true')
-                if (filters.sort) params.push(`sort=${filters.sort}`)
-                if (filters.page !== undefined) params.push(`page=${filters.page}`)
-                if (filters.pageSize !== undefined) params.push(`pageSize=${filters.pageSize}`)
-
-                return params.length > 0 ? `/products?${params.join('&')}` : '/products'
+                // Пустые фильтры в строку не попадают — бэкенд сам применит значения по умолчанию.
+                const params = new URLSearchParams()
+                Object.entries(filters).forEach(([key, value]) => {
+                    if (value !== undefined && value !== '' && value !== false) {
+                        params.set(key, String(value))
+                    }
+                })
+                const query = params.toString()
+                return query ? `/products?${query}` : '/products'
             },
             providesTags: ['Products'],
         }),

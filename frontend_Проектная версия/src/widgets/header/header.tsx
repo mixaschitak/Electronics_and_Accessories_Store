@@ -8,7 +8,18 @@ import { baseApi } from '@/shared/api'
 import { openPanel, setSearch } from '@/app/model'
 import { useAppDispatch, useAppSelector } from '@/shared/lib'
 
+import { CartIcon, CompareIcon, HeartIcon, LogoutIcon, SearchIcon } from '@/shared/ui/icons'
+
 import './header.css'
+
+// Две первые буквы имени — для аватара без картинки.
+const initials = (name: string) =>
+    name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase())
+        .join('')
 
 export function Header() {
     const dispatch = useAppDispatch()
@@ -41,8 +52,10 @@ export function Header() {
         <header className="app-header">
             <div className="app-header__inner">
                 <Link className="app-header__logo" to="/" aria-label="А-маркет — на главную">
-                    <span className="app-header__logo-mark" aria-hidden="true">
-                        🛒
+                    <span className="app-header__logo-mark">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13.4 2 4.5 13.4h5.7L9.9 22l9.6-11.9h-5.9L13.4 2Z" fill="currentColor" />
+                        </svg>
                     </span>
                     <span>
                         <b>А-маркет</b>
@@ -51,7 +64,7 @@ export function Header() {
                 </Link>
 
                 <label className="app-header__search">
-                    <span aria-hidden="true">🔍</span>
+                    <SearchIcon />
                     <input
                         type="search"
                         value={search}
@@ -69,8 +82,8 @@ export function Header() {
                         aria-label="Избранное"
                         title="Избранное"
                     >
-                        <span aria-hidden="true">❤️</span>
-                        {favoritesCount > 0 && <span>{favoritesCount}</span>}
+                        <HeartIcon />
+                        {favoritesCount > 0 && <span className="app-header__badge">{favoritesCount}</span>}
                     </button>
                     <button
                         type="button"
@@ -79,8 +92,8 @@ export function Header() {
                         aria-label="Сравнение"
                         title="Сравнение"
                     >
-                        <span aria-hidden="true">⚖️</span>
-                        {compareCount > 0 && <span>{compareCount}</span>}
+                        <CompareIcon />
+                        {compareCount > 0 && <span className="app-header__badge app-header__badge--muted">{compareCount}</span>}
                     </button>
                     <button
                         type="button"
@@ -88,25 +101,28 @@ export function Header() {
                         onClick={() => dispatch(openPanel('cart'))}
                         aria-label="Корзина"
                     >
-                        <span aria-hidden="true">🛒</span>
-                        <span>Корзина{cartCount > 0 ? ` (${cartCount})` : ''}</span>
+                        <CartIcon />
+                        <span>Корзина</span>
+                        {cartCount > 0 && <span className="app-header__badge app-header__badge--solid">{cartCount}</span>}
                     </button>
 
                     {token && user ? (
                         <div className="app-header__user">
-                            <span className="app-header__name">👤 {user.name}</span>
+                            <span className="app-header__avatar">{initials(user.name) || 'A'}</span>
+                            <span className="app-header__name">{user.name.split(' ')[0]}</span>
                             <button
                                 type="button"
                                 className="app-header__logout"
                                 onClick={handleLogout}
                                 title="Выйти"
+                                aria-label="Выйти"
                             >
-                                Выйти
+                                <LogoutIcon />
                             </button>
                         </div>
                     ) : (
-                        <Link className="app-header__login" to="/login">
-                            Войти
+                        <Link className="app-header__avatar app-header__avatar--guest" to="/login" title="Войти в аккаунт">
+                            A+
                         </Link>
                     )}
                 </div>

@@ -1,7 +1,7 @@
 import { formatPrice } from '@/shared/lib'
 import { Button, Modal } from '@/shared/ui'
 
-import type { Order } from '@/entities/order'
+import type { Order } from '../model/order.types'
 
 import './order-success-modal.css'
 
