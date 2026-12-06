@@ -1,1 +1,1 @@
-export { CartModal } from './ui/cart-panel'
+export * from './cart-panel'

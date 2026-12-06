@@ -1,1 +1,2 @@
-export * from './ui/store.tsx'
+export * from './store'
+export * from './ui.slice'

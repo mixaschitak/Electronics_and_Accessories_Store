@@ -1,1 +1,1 @@
-export { Layout } from './ui/layout.tsx'
+export { Layout } from './layout'

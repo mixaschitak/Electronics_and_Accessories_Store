@@ -1,0 +1,26 @@
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: #2b2723;
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  animation: toast-pop 0.2s ease;
+}
+
+@keyframes toast-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

@@ -1,1 +1,2 @@
-export { CheckoutModal } from './ui/checkout-modal.tsx'
+export * from './ui/checkout-modal'
+export * from './ui/order-success-modal'

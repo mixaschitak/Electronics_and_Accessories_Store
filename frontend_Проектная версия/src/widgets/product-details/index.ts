@@ -1,1 +1,1 @@
-export { ProductModal } from './ui/product-details'
+export * from './product-details'

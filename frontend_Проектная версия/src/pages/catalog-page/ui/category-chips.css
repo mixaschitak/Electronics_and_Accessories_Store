@@ -1,0 +1,90 @@
+.category-chips {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.category-chips__list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-chips__chip {
+  padding: 8px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.category-chips__chip span {
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.category-chips__chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.category-chips__chip--active,
+.category-chips__chip--active:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.category-chips__stock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-chips__stock input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.category-chips__switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ddd4c8;
+  transition: background-color 0.15s ease;
+}
+
+.category-chips__switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.category-chips__stock input:checked + .category-chips__switch {
+  background: var(--color-accent);
+}
+
+.category-chips__stock input:checked + .category-chips__switch span {
+  transform: translateX(16px);
+}

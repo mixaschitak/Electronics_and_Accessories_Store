@@ -1,0 +1,43 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rating__stars {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.rating__row {
+  display: flex;
+  gap: 2px;
+}
+
+.rating__row svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rating__row--empty {
+  color: #ddd4c8;
+}
+
+.rating__row--filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #f0a020;
+}
+
+.rating__value {
+  font-size: 13px;
+}
+
+.rating__reviews {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}

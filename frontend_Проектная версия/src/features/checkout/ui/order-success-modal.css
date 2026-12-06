@@ -1,0 +1,49 @@
+.order-success__number {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.order-success__items {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-success__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+}
+
+.order-success__item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.order-success__price {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.order-success__total {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.order-success__note {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.order-success .btn {
+  width: 100%;
+}

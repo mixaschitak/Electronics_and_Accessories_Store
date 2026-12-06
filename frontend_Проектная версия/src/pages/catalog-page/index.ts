@@ -1,1 +1,1 @@
-export { CatalogPage } from './ui/catalog-page.tsx'
+export { CatalogPage } from './ui/catalog-page'

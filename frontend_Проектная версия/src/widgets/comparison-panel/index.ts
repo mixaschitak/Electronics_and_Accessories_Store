@@ -1,1 +1,1 @@
-export { CompareModal } from './ui/comparison-panel.tsx'
+export * from './comparison-panel'

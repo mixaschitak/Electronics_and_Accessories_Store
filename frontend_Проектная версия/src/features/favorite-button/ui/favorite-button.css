@@ -1,0 +1,36 @@
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background-color: #fff;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.favorite-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.favorite-button--active {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* В модалке карточки кнопка с подписью делит ширину с соседней */
+.product-details__secondary .favorite-button {
+  flex: 1;
+  font-size: 14px;
+}

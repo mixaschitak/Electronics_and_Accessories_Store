@@ -1,237 +1,190 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchCategories, fetchProducts, productsLabel } from '../../../shared/api/api.ts'
-import { useStore } from '../../../app/model/ui/store.tsx'
-import type { Category, Page, Product } from '../../../entities/product/model/types.ts'
-import { FilterIcon } from '../../../shared/ui/Icons.tsx'
-import { CategoryBar } from '../../../widgets/product-list/ui/CategoryBar.tsx'
-import { CartModal } from '../../../widgets/cart-panel/ui/cart-panel.tsx'
-import { CheckoutModal } from '../../../features/checkout'
-import { CompareModal } from '../../../widgets/comparison-panel/ui/CompareModal.tsx'
-import { FavoritesModal } from '../../../widgets/favorites-panel/ui/favorites-panel.tsx'
-import { Header } from '../../../widgets/header/ui/header.tsx'
-import { Pagination } from '../../../widgets/product-list/ui/Pagination.tsx'
-import { ProductCard } from '../../../widgets/product-list/ui/ProductCard.tsx'
-import { ProductModal } from '../../../widgets/product-details/ui/product-details.tsx'
-import { Sidebar } from '../../../widgets/catalog-sidebar/ui/catalog-sidebar.tsx'
+import { useEffect, useRef, useState } from 'react'
+
+import { useGetCategoriesQuery } from '@/entities/category'
+import { useGetProductsQuery, type Product } from '@/entities/product'
+
+import { setSearch } from '@/app/model'
+import { getErrorMessage, productsLabel, useAppDispatch, useAppSelector } from '@/shared/lib'
+import { Button, Spinner } from '@/shared/ui'
+import { FilterIcon } from '@/shared/ui/icons'
+
+import { CatalogSidebar } from '@/widgets/catalog-sidebar'
+import { Pagination } from '@/widgets/pagination'
+import { ProductDetails } from '@/widgets/product-details'
+import { ProductList } from '@/widgets/product-list'
+
+import { CategoryChips } from './category-chips'
+
+import './catalog-page.css'
 
 const PAGE_SIZE = 12
 
-const SKELETONS = Array.from({ length: PAGE_SIZE }, (_, index) => index)
-
 export function CatalogPage() {
-  const { favorites, compare, addToCart, toggleFavorite, toggleCompare } = useStore()
+    const dispatch = useAppDispatch()
 
-  const [categories, setCategories] = useState<Category[]>([])
-  const [total, setTotal] = useState(0)
-  const [data, setData] = useState<Page<Product> | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+    const search = useAppSelector((state) => state.ui.search)
+    const [query, setQuery] = useState(search.trim())
 
-  const [searchInput, setSearchInput] = useState('')
-  const [search, setSearch] = useState('')
-  const [categoryId, setCategoryId] = useState(0)
-  const [minRating, setMinRating] = useState(0)
-  const [minPrice, setMinPrice] = useState<number | undefined>(undefined)
-  const [maxPrice, setMaxPrice] = useState<number | undefined>(undefined)
-  const [inStock, setInStock] = useState(false)
-  const [page, setPage] = useState(1)
+    const [categoryId, setCategoryId] = useState<number | undefined>(undefined)
+    const [minRating, setMinRating] = useState(0)
+    const [minPrice, setMinPrice] = useState<number | undefined>(undefined)
+    const [maxPrice, setMaxPrice] = useState<number | undefined>(undefined)
+    const [inStock, setInStock] = useState(false)
+    const [page, setPage] = useState(1)
 
-  const [filtersOpen, setFiltersOpen] = useState(false)
-  const [selected, setSelected] = useState<Product | null>(null)
-  const [cartOpen, setCartOpen] = useState(false)
-  const [favoritesOpen, setFavoritesOpen] = useState(false)
-  const [compareOpen, setCompareOpen] = useState(false)
-  const [checkoutOpen, setCheckoutOpen] = useState(false)
+    const [filtersOpen, setFiltersOpen] = useState(false)
+    const [selected, setSelected] = useState<Product | null>(null)
 
-  const catalogTop = useRef<HTMLDivElement>(null)
-  const favoritesIds = new Set(favorites.map((product) => product.id))
-  const compareIds = new Set(compare.map((product) => product.id))
+    const catalogTop = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setSearch(searchInput.trim())
-      setPage(1)
-    }, 350)
-    return () => window.clearTimeout(timer)
-  }, [searchInput])
+    // Поле поиска в шапке обновляется на каждый символ,
+    // а запрос отправляем с задержкой — чтобы не дёргать сервер зря.
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            setQuery(search.trim())
+            setPage(1)
+        }, 350)
+        return () => window.clearTimeout(timer)
+    }, [search])
 
-  useEffect(() => {
-    const controller = new AbortController()
-    fetchCategories(controller.signal)
-      .then((result) => {
-        setCategories(result.categories)
-        setTotal(result.total)
-      })
-      .catch(() => undefined)
-    return () => controller.abort()
-  }, [])
+    const { data: categoriesData } = useGetCategoriesQuery()
+    const { data, isLoading, isError, error, refetch } = useGetProductsQuery({
+        search: query || undefined,
+        categoryId,
+        minPrice,
+        maxPrice,
+        minRating: minRating || undefined,
+        inStock,
+        page,
+        pageSize: PAGE_SIZE,
+    })
 
-  const load = useCallback((signal?: AbortSignal) => {
-    setLoading(true)
-    setError('')
-    return fetchProducts(
-      { search, categoryId, minPrice, maxPrice, minRating, inStock, page, pageSize: PAGE_SIZE },
-      signal,
-    )
-      .then((result) => setData(result))
-      .catch((reason: unknown) => {
-        if (reason instanceof DOMException && reason.name === 'AbortError') return
-        setError(reason instanceof Error ? reason.message : 'Не удалось загрузить каталог')
-      })
-      .finally(() => setLoading(false))
-  }, [search, categoryId, minPrice, maxPrice, minRating, inStock, page])
+    const categories = categoriesData?.categories ?? []
+    const products = data?.items ?? []
+    const totalPages = data?.totalPages ?? 1
 
-  useEffect(() => {
-    const controller = new AbortController()
-    void load(controller.signal)
-    return () => controller.abort()
-  }, [load])
+    const selectCategory = (id?: number) => {
+        setCategoryId(id)
+        setPage(1)
+    }
 
-  const changePage = (next: number) => {
-    setPage(next)
-    catalogTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+    const selectRating = (value: number) => {
+        setMinRating(value)
+        setPage(1)
+    }
 
-  const resetFilters = () => {
-    setCategoryId(0)
-    setMinRating(0)
-    setMinPrice(undefined)
-    setMaxPrice(undefined)
-    setInStock(false)
-    setSearchInput('')
-    setSearch('')
-    setPage(1)
-  }
+    const applyPrice = (from?: number, to?: number) => {
+        setMinPrice(from)
+        setMaxPrice(to)
+        setPage(1)
+    }
 
-  const products = data?.items ?? []
-  const totalPages = data?.totalPages ?? 1
-  const activeFilters =
-    (categoryId ? 1 : 0) + (minRating ? 1 : 0) + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0) + (inStock ? 1 : 0)
+    const toggleStock = (value: boolean) => {
+        setInStock(value)
+        setPage(1)
+    }
 
-  return (
-    <div className="page">
-      <Header
-        search={searchInput}
-        onSearchChange={setSearchInput}
-        onOpenFavorites={() => setFavoritesOpen(true)}
-        onOpenCompare={() => setCompareOpen(true)}
-        onOpenCart={() => setCartOpen(true)}
-      />
-      <CategoryBar
-        categories={categories}
-        total={total}
-        activeCategory={categoryId}
-        onSelectCategory={(id) => { setCategoryId(id); setPage(1) }}
-        inStock={inStock}
-        onToggleInStock={(value) => { setInStock(value); setPage(1) }}
-      />
+    const resetFilters = () => {
+        setCategoryId(undefined)
+        setMinRating(0)
+        setMinPrice(undefined)
+        setMaxPrice(undefined)
+        setInStock(false)
+        dispatch(setSearch(''))
+        setQuery('')
+        setPage(1)
+    }
 
-      <div className="catalog" ref={catalogTop}>
-        <div className="catalog-mobile-bar">
-          <button
-            type="button"
-            className={`filters-toggle ${filtersOpen ? 'is-open' : ''}`}
-            onClick={() => setFiltersOpen((value) => !value)}
-          >
-            <FilterIcon />
-            Фильтры
-            {activeFilters > 0 && <span>{activeFilters}</span>}
-          </button>
-          <span className="mobile-count">{productsLabel(data?.total ?? 0)}</span>
-        </div>
+    const changePage = (next: number) => {
+        setPage(next)
+        catalogTop.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
 
-        <div className={`sidebar-wrap ${filtersOpen ? 'is-open' : ''}`}>
-          <Sidebar
-            categories={categories}
-            total={total}
-            activeCategory={categoryId}
-            onSelectCategory={(id) => { setCategoryId(id); setPage(1) }}
-            minRating={minRating}
-            onSelectRating={(value) => { setMinRating(value); setPage(1) }}
-            minPrice={minPrice}
-            maxPrice={maxPrice}
-            onApplyPrice={(from, to) => { setMinPrice(from); setMaxPrice(to); setPage(1) }}
-            onReset={resetFilters}
-          />
-        </div>
+    const activeFilters =
+        (categoryId !== undefined ? 1 : 0) +
+        (minRating ? 1 : 0) +
+        (minPrice ? 1 : 0) +
+        (maxPrice ? 1 : 0) +
+        (inStock ? 1 : 0)
 
-        <main className="catalog-main">
-          {search && (
-            <p className="search-summary">
-              Результаты поиска по запросу «{search}»
-              <button type="button" onClick={() => setSearchInput('')}>Сбросить</button>
-            </p>
-          )}
+    return (
+        <div className="catalog-page" ref={catalogTop}>
+            <CategoryChips
+                categories={categories}
+                total={categoriesData?.total ?? 0}
+                selectedId={categoryId}
+                onSelect={selectCategory}
+                inStock={inStock}
+                onToggleInStock={toggleStock}
+            />
 
-          {error ? (
-            <div className="state state-error">
-              <b>Каталог недоступен</b>
-              <p>{error}</p>
-              <button type="button" className="primary-button" onClick={() => void load()}>Повторить</button>
-            </div>
-          ) : loading ? (
-            <div className="product-grid" aria-busy="true">
-              {SKELETONS.map((index) => (
-                <div className="product-card skeleton" key={index}>
-                  <div className="skeleton-media" />
-                  <div className="skeleton-line" />
-                  <div className="skeleton-line short" />
-                  <div className="skeleton-button" />
+            <div className="catalog-page__layout">
+                <div className={`catalog-page__sidebar ${filtersOpen ? 'catalog-page__sidebar--open' : ''}`}>
+                    <CatalogSidebar
+                        categories={categories}
+                        total={categoriesData?.total ?? 0}
+                        activeCategory={categoryId}
+                        onSelectCategory={selectCategory}
+                        minRating={minRating}
+                        onSelectRating={selectRating}
+                        minPrice={minPrice}
+                        maxPrice={maxPrice}
+                        onApplyPrice={applyPrice}
+                        onReset={resetFilters}
+                    />
                 </div>
-              ))}
-            </div>
-          ) : products.length === 0 ? (
-            <div className="state">
-              <b>Ничего не найдено</b>
-              <p>Попробуйте изменить категорию, цену или поисковый запрос.</p>
-              <button type="button" className="primary-button" onClick={resetFilters}>Сбросить фильтры</button>
-            </div>
-          ) : (
-            <div className="product-grid">
-              {products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  isFavorite={favoritesIds.has(product.id)}
-                  isCompared={compareIds.has(product.id)}
-                  onOpen={setSelected}
-                  onAdd={addToCart}
-                  onFavorite={toggleFavorite}
-                  onCompare={toggleCompare}
-                />
-              ))}
-            </div>
-          )}
 
-          {!error && !loading && products.length > 0 && (
-            <Pagination page={data?.page ?? page} totalPages={totalPages} onChange={changePage} />
-          )}
-        </main>
-      </div>
+                <section className="catalog-page__main">
+                    <div className="catalog-page__mobile-bar">
+                        <button
+                            type="button"
+                            className={`catalog-page__filters ${filtersOpen ? 'catalog-page__filters--open' : ''}`}
+                            onClick={() => setFiltersOpen((value) => !value)}
+                        >
+                            <FilterIcon />
+                            Фильтры
+                            {activeFilters > 0 && <span>{activeFilters}</span>}
+                        </button>
+                        <span>{productsLabel(data?.total ?? 0)}</span>
+                    </div>
 
-      <footer className="footer">
-        <span>© 2026 А-маркет</span>
-        <span>Техника и аксессуары с доставкой по России</span>
-        <span>Поддержка: 8 800 000-00-00</span>
-      </footer>
+                    {query && (
+                        <p className="catalog-page__search">
+                            Результаты поиска по запросу «{query}»
+                            <button type="button" onClick={resetFilters}>
+                                Сбросить
+                            </button>
+                        </p>
+                    )}
 
-      <ProductModal
-        product={selected}
-        isFavorite={selected ? favoritesIds.has(selected.id) : false}
-        isCompared={selected ? compareIds.has(selected.id) : false}
-        onClose={() => setSelected(null)}
-        onAdd={addToCart}
-        onFavorite={toggleFavorite}
-        onCompare={toggleCompare}
-      />
-      <CartModal
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        onCheckout={() => { setCartOpen(false); setCheckoutOpen(true) }}
-      />
-      <FavoritesModal open={favoritesOpen} onClose={() => setFavoritesOpen(false)} />
-      <CompareModal open={compareOpen} onClose={() => setCompareOpen(false)} />
-      <CheckoutModal open={checkoutOpen} onClose={() => setCheckoutOpen(false)} />
-    </div>
-  )
+                    {isError ? (
+                        <div className="catalog-page__state catalog-page__state--error">
+                            <b>Каталог недоступен</b>
+                            <p>{getErrorMessage(error)}</p>
+                            <Button variant="ghost" onClick={() => void refetch()}>
+                                Повторить
+                            </Button>
+                        </div>
+                    ) : isLoading ? (
+                        <Spinner />
+                    ) : products.length === 0 ? (
+                        <div className="catalog-page__state">
+                            <b>Ничего не найдено</b>
+                            <p>Попробуйте изменить категорию, цену или поисковый запрос.</p>
+                            <Button variant="ghost" onClick={resetFilters}>
+                                Сбросить фильтры
+                            </Button>
+                        </div>
+                    ) : (
+                        <>
+                            <ProductList products={products} onOpen={setSelected} />
+                            <Pagination page={data?.page ?? page} totalPages={totalPages} onChange={changePage} />
+                        </>
+                    )}
+                </section>
+            </div>
+
+            <ProductDetails product={selected} onClose={() => setSelected(null)} />
+        </div>
+    )
 }

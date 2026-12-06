@@ -1,1 +1,1 @@
-export { LoginPage } from './ui/login-page.tsx'
+export * from './ui/login-page'

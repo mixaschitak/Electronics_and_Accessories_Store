@@ -1,0 +1,57 @@
+:root {
+  --color-bg: #f5f3ef;
+  --color-accent: #e2571e;
+  --color-accent-dark: #c44a16;
+  --color-accent-soft: #fdf0e8;
+  --color-text: #2b2723;
+  --color-text-muted: #8a7f75;
+  --color-card: #fff;
+  --color-line: #eadfd2;
+  --color-danger: #c0392b;
+  --color-success: #1e9e5a;
+  --radius: 16px;
+  --shadow: 0 4px 16px rgba(45, 27, 14, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}

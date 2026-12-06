@@ -1,1 +1,1 @@
-export { FavoritesModal } from './ui/favorites-panel'
+export * from './favorites-panel'
